@@ -16,40 +16,39 @@ def main():
         choice = input("Enter your choice: ")
 
         if choice == "1":
-            employee_id = int(input("Enter employee ID: "))
-            name = input("Enter name: ")
-            department = input("Enter department: ")
-            role = input("Enter role: ")
-            salary = float(input("Enter salary: "))
-            experience = int(input("Enter experience: "))
-
-            employee = Employee(
-                employee_id,
-                name,
-                department,
-                role,
-                salary,
-                experience
-            )
-
             try:
+                employee_id = int(input("Enter employee ID: "))
+                name = input("Enter name: ")
+                department = input("Enter department: ")
+                role = input("Enter role: ")
+                salary = float(input("Enter salary: "))
+                experience = int(input("Enter experience: "))
+
+                employee = Employee(
+                    employee_id,
+                    name,
+                    department,
+                    role,
+                    salary,
+                    experience
+                )
                 service.add_employee(employee)
                 print("Employee added successfully.")
             except ValueError as error:
-                print(error)
+                print(f"Invalid employee data: {error}")
 
         elif choice == "2":
             service.display_employees()
 
         elif choice == "3":
-            employee_id = int(input("Enter employee ID to update: "))
-            name = input("Enter new name: ")
-            department = input("Enter new department: ")
-            role = input("Enter new role: ")
-            salary = float(input("Enter new salary: "))
-            experience = int(input("Enter new experience: "))
-
             try:
+                employee_id = int(input("Enter employee ID to update: "))
+                name = input("Enter new name: ")
+                department = input("Enter new department: ")
+                role = input("Enter new role: ")
+                salary = float(input("Enter new salary: "))
+                experience = int(input("Enter new experience: "))
+
                 service.update_employee(
                     employee_id,
                     name,
@@ -60,7 +59,7 @@ def main():
                 )
                 print("Employee updated successfully.")
             except ValueError as error:
-                print(error)
+                print(f"Invalid employee data: {error}")
 
         elif choice == "4":
             employee_id = int(input("Enter employee ID to delete: "))

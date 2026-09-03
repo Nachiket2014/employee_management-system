@@ -43,6 +43,15 @@ class EmployeeService:
         salary: float,
         experience: int,
     ) -> None:
+        Employee._validate_data(
+            employee_id,
+            name,
+            department,
+            role,
+            salary,
+            experience,
+        )
+
         for employee in self._employees:
             if employee.employee_id == employee_id:
                 employee.name = name

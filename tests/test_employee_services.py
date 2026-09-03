@@ -1,5 +1,6 @@
 from app.models.employee import Employee
 from app.services.employee_service import EmployeeService
+import pytest
 
 
 service = EmployeeService()
@@ -64,3 +65,11 @@ def test_employee_service_operations():
     test_service.add_employee(test_employee)
 
     assert test_service.get_all_employees() == [test_employee]
+
+
+def test_update_rejects_invalid_data():
+    test_service = EmployeeService()
+    test_service.add_employee(Employee(103, "Test User", "IT", "Developer", 55000.0, 3))
+
+    with pytest.raises(ValueError, match="Employee name cannot be empty."):
+        test_service.update_employee(103, "", "IT", "Developer", 55000.0, 3)
