@@ -1,6 +1,8 @@
 # Employee Management System
 
-A Python command-line application for managing employee records in memory. The system supports adding, displaying, updating, and deleting employees through an interactive menu.
+## Project Description
+
+A Python command-line application for managing employee records in memory. It uses an object-oriented service layer and an interactive menu to add, display, update, and delete employees. Records are stored only while the application is running.
 
 ## Features
 
@@ -9,12 +11,7 @@ A Python command-line application for managing employee records in memory. The s
 - Update employee information by employee ID
 - Delete employees by employee ID
 - Prevent duplicate employee IDs
-- Report errors when an employee ID does not exist
-
-## Technologies Used
-
-- Python
-- pytest
+- Report errors for missing employee IDs
 
 ## Project Structure
 
@@ -34,9 +31,37 @@ employee_management-system/
 └── requirements.txt
 ```
 
-## Setup and Installation
+## Technologies Used
 
-1. Clone the repository and open a terminal in the project directory:
+- Python
+- Object-oriented programming (OOP)
+- pytest
+- Git
+- GitHub
+
+## Validation and Error Handling
+
+- Employee IDs must be positive integers.
+- Salaries must be positive numbers.
+- Experience must be a non-negative integer.
+- Names, departments, and roles cannot be empty.
+- Duplicate employee IDs are rejected.
+- Missing employee IDs produce clear `ValueError` messages.
+- The CLI catches invalid add and update input errors and returns to the menu without a traceback.
+
+## Testing
+
+Run the tests from the project root with:
+
+```bash
+python -m pytest tests -v
+```
+
+The current test suite contains 5 tests, and all 5 currently pass.
+
+## How to Run
+
+1. Open a terminal in the project directory:
 
 	```bash
 	cd employee_management-system
@@ -64,27 +89,15 @@ employee_management-system/
 	python -m pip install pytest
 	```
 
-## Run the Application
+4. Start the application:
 
-From the project root, run:
+	```bash
+	python -m app.main
+	```
 
-```bash
-python -m app.main
-```
+## Example Usage
 
-The application opens an interactive menu. Employee records are stored only while the application is running.
-
-## Run the Tests
-
-From the project root, run:
-
-```bash
-python -m pytest tests -v
-```
-
-## Example CLI Usage
-
-The following is an example interaction with the menu:
+The application provides this interactive menu:
 
 ```text
 ===== Employee Management System =====
@@ -113,8 +126,7 @@ Experience: 2
 
 ## Future Improvements
 
-- Add persistent storage for employee records
-- Add input validation for menu values and employee fields
-- Expand automated test coverage for update, delete, and error cases
-- Add employee search functionality
-- Improve the command-line interface
+- Add persistent storage for employee records.
+- Add automated tests for more CLI input scenarios.
+- Add employee search functionality.
+- Improve the command-line interface while keeping it easy to use.
