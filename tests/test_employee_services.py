@@ -55,3 +55,12 @@ try:
     service.delete_employee(999)
 except ValueError as error:
     print("Delete test:", error)
+
+
+def test_employee_service_operations():
+    test_service = EmployeeService()
+    test_employee = Employee(102, "Test User", "IT", "Developer", 55000.0, 3)
+
+    test_service.add_employee(test_employee)
+
+    assert test_service.get_all_employees() == [test_employee]
