@@ -14,6 +14,7 @@ employee = Employee(
 )
 
 service.add_employee(employee)
+service.display_employees()
 
 employees = service.get_all_employees()
 

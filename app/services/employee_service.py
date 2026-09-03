@@ -16,3 +16,19 @@ class EmployeeService:
 
     def get_all_employees(self) -> list[Employee]:
         return self._employees
+
+    def display_employees(self) -> None:
+        employees = self.get_all_employees()
+
+        if not employees:
+            print("No employees found.")
+            return
+
+        for employee in employees:
+            print(f"Employee ID: {employee.employee_id}")
+            print(f"Name: {employee.name}")
+            print(f"Department: {employee.department}")
+            print(f"Role: {employee.role}")
+            print(f"Salary: {employee.salary}")
+            print(f"Experience: {employee.experience}")
+            print()
