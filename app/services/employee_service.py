@@ -2,6 +2,7 @@ from app.models.employee import Employee
 
 
 class EmployeeService:
+
     def __init__(self):
         self._employees: list[Employee] = []
 
@@ -32,3 +33,31 @@ class EmployeeService:
             print(f"Salary: {employee.salary}")
             print(f"Experience: {employee.experience}")
             print()
+
+    def update_employee(
+        self,
+        employee_id: int,
+        name: str,
+        department: str,
+        role: str,
+        salary: float,
+        experience: int,
+    ) -> None:
+        for employee in self._employees:
+            if employee.employee_id == employee_id:
+                employee.name = name
+                employee.department = department
+                employee.role = role
+                employee.salary = salary
+                employee.experience = experience
+                return
+
+        raise ValueError(f"Employee with ID {employee_id} not found.")
+
+    def delete_employee(self, employee_id: int) -> None:
+        for employee in self._employees:
+            if employee.employee_id == employee_id:
+                self._employees.remove(employee)
+                return
+
+        raise ValueError(f"Employee with ID {employee_id} not found.")

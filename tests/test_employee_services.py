@@ -36,3 +36,22 @@ try:
     service.add_employee(duplicate_employee)
 except ValueError as error:
     print("Duplicate test:", error)
+print("\nBefore update:")
+service.display_employees()
+
+service.update_employee(101, "Amit", "HR", "Manager", 60000.0, 5)
+
+print("\nAfter update:")
+service.display_employees()                 
+print("\nBefore delete:")
+service.display_employees()
+
+service.delete_employee(101)
+
+print("\nAfter delete:")
+service.display_employees()
+print("\nTesting delete for non-existing employee:")
+try:
+    service.delete_employee(999)
+except ValueError as error:
+    print("Delete test:", error)
