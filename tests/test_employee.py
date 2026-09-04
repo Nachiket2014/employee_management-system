@@ -1,25 +1,10 @@
-from app.models.employee import Employee
 import pytest
-
-
-employee = Employee(
-    101,
-    "Rahul",
-    "IT",
-    "Developer",
-    50000.0,
-    2
-)
-
-print("Employee ID:", employee.employee_id)
-print("Name:", employee.name)
-print("Department:", employee.department)
-print("Role:", employee.role)
-print("Salary:", employee.salary)
-print("Experience:", employee.experience)
+from app.models.employee import Employee
 
 
 def test_employee_creation():
+    employee = Employee(101, "Rahul", "IT", "Developer", 50000.0, 2)
+
     assert employee.employee_id == 101
     assert employee.name == "Rahul"
     assert employee.department == "IT"
