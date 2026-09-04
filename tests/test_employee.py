@@ -1,18 +1,33 @@
+import pytest
+
 from app.models.employee import Employee
 
 
-employee = Employee(
-    101,
-    "Rahul",
-    "IT",
-    "Developer",
-    50000.0,
-    2
-)
+def test_employee_creation():
+    employee = Employee(101, "Rahul", "IT", "Developer", 50000.0, 2)
 
-print("Employee ID:", employee.employee_id)
-print("Name:", employee.name)
-print("Department:", employee.department)
-print("Role:", employee.role)
-print("Salary:", employee.salary)
-print("Experience:", employee.experience)
+    assert employee.employee_id == 101
+    assert employee.name == "Rahul"
+    assert employee.department == "IT"
+    assert employee.role == "Developer"
+    assert employee.salary == 50000.0
+    assert employee.experience == 2
+
+
+def test_invalid_employee_id():
+    with pytest.raises(ValueError, match="Employee ID must be a positive integer."):
+        Employee(0, "Rahul", "IT", "Developer", 50000.0, 2)
+
+
+def test_invalid_employee_data():
+    invalid_values = [
+        ("", "IT", "Developer", 50000.0, 2, "Employee name cannot be empty."),
+        ("Rahul", "", "Developer", 50000.0, 2, "Employee department cannot be empty."),
+        ("Rahul", "IT", "", 50000.0, 2, "Employee role cannot be empty."),
+        ("Rahul", "IT", "Developer", 0, 2, "Salary must be a positive number."),
+        ("Rahul", "IT", "Developer", 50000.0, -1, "Experience must be a non-negative integer."),
+    ]
+
+    for name, department, role, salary, experience, message in invalid_values:
+        with pytest.raises(ValueError, match=message):
+            Employee(101, name, department, role, salary, experience)

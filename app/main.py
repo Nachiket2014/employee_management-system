@@ -11,45 +11,47 @@ def main():
         print("2. Display Employees")
         print("3. Update Employee")
         print("4. Delete Employee")
-        print("5. Exit")
+        print("5. Search Employee")
+        print("6. Exit")
 
         choice = input("Enter your choice: ")
 
         if choice == "1":
-            employee_id = int(input("Enter employee ID: "))
-            name = input("Enter name: ")
-            department = input("Enter department: ")
-            role = input("Enter role: ")
-            salary = float(input("Enter salary: "))
-            experience = int(input("Enter experience: "))
-
-            employee = Employee(
-                employee_id,
-                name,
-                department,
-                role,
-                salary,
-                experience
-            )
-
             try:
+                employee_id = int(input("Enter employee ID: "))
+                name = input("Enter name: ")
+                department = input("Enter department: ")
+                role = input("Enter role: ")
+                salary = float(input("Enter salary: "))
+                experience = int(input("Enter experience: "))
+
+                employee = Employee(
+                    employee_id,
+                    name,
+                    department,
+                    role,
+                    salary,
+                    experience
+                )
+
                 service.add_employee(employee)
                 print("Employee added successfully.")
+
             except ValueError as error:
-                print(error)
+                print(f"Invalid employee data: {error}")
 
         elif choice == "2":
             service.display_employees()
 
         elif choice == "3":
-            employee_id = int(input("Enter employee ID to update: "))
-            name = input("Enter new name: ")
-            department = input("Enter new department: ")
-            role = input("Enter new role: ")
-            salary = float(input("Enter new salary: "))
-            experience = int(input("Enter new experience: "))
-
             try:
+                employee_id = int(input("Enter employee ID to update: "))
+                name = input("Enter new name: ")
+                department = input("Enter new department: ")
+                role = input("Enter new role: ")
+                salary = float(input("Enter new salary: "))
+                experience = int(input("Enter new experience: "))
+
                 service.update_employee(
                     employee_id,
                     name,
@@ -58,20 +60,41 @@ def main():
                     salary,
                     experience
                 )
+
                 print("Employee updated successfully.")
+
             except ValueError as error:
-                print(error)
+                print(f"Update failed: {error}")
 
         elif choice == "4":
-            employee_id = int(input("Enter employee ID to delete: "))
-
             try:
+                employee_id = int(input("Enter employee ID to delete: "))
+
                 service.delete_employee(employee_id)
+
                 print("Employee deleted successfully.")
+
             except ValueError as error:
-                print(error)
+                print(f"Delete failed: {error}")
 
         elif choice == "5":
+            try:
+                employee_id = int(input("Enter employee ID to search: "))
+
+                employee = service.search_employee(employee_id)
+
+                print("\n===== Employee Found =====")
+                print(f"Employee ID: {employee.employee_id}")
+                print(f"Name: {employee.name}")
+                print(f"Department: {employee.department}")
+                print(f"Role: {employee.role}")
+                print(f"Salary: {employee.salary}")
+                print(f"Experience: {employee.experience}")
+
+            except ValueError as error:
+                print(f"Search failed: {error}")
+
+        elif choice == "6":
             print("Thank you for using Employee Management System.")
             break
 

@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 .env
 .vscode/
+#sqlite database files
+data/
+*.db
+*.sqlite
+*.sqlite3

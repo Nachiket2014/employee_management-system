@@ -1,57 +1,97 @@
 from app.models.employee import Employee
 from app.services.employee_service import EmployeeService
+import pytest
 
 
-service = EmployeeService()
-
-employee = Employee(
-    101,
-    "Rahul",
-    "IT",
-    "Developer",
-    50000.0,
-    2
-)
-
-service.add_employee(employee)
-service.display_employees()
-
-employees = service.get_all_employees()
-
-print("Number of employees:", len(employees))
-print("Employee name:", employees[0].name)
-print("Employee ID:", employees[0].employee_id)
+def test_search_existing_employee(tmp_path):
+    """Test that searching for an existing employee returns the correct Employee."""
+    test_service = EmployeeService(tmp_path / "test.db")
+    test_employee = Employee(101, "John Doe", "IT", "Developer", 60000.0, 4)
+    
+    test_service.add_employee(test_employee)
+    
+    found_employee = test_service.search_employee(101)
+    
+    assert found_employee == test_employee
+    assert found_employee.name == "John Doe"
+    assert found_employee.employee_id == 101
 
 
+def test_search_nonexisting_employee(tmp_path):
+    """Test that searching for a non-existing employee raises ValueError."""
+    test_service = EmployeeService(tmp_path / "test.db")
+    test_employee = Employee(102, "Jane Smith", "HR", "Manager", 70000.0, 5)
+    
+    test_service.add_employee(test_employee)
+    
+    with pytest.raises(ValueError, match="Employee with ID 999 not found."):
+        test_service.search_employee(999)
 
-duplicate_employee= Employee(
-    101,
-    "Amit",
-    "HR",
-    "Manager",
-    60000.0,
-    5
-)
-try:
-    service.add_employee(duplicate_employee)
-except ValueError as error:
-    print("Duplicate test:", error)
-print("\nBefore update:")
-service.display_employees()
 
-service.update_employee(101, "Amit", "HR", "Manager", 60000.0, 5)
+def test_get_employee_count(tmp_path):
+    test_service = EmployeeService(tmp_path / "test.db")
 
-print("\nAfter update:")
-service.display_employees()                 
-print("\nBefore delete:")
-service.display_employees()
+    employee1 = Employee(201, "Alice", "IT", "Developer", 50000.0, 2)
+    employee2 = Employee(202, "Bob", "HR", "Manager", 60000.0, 4)
 
-service.delete_employee(101)
+    test_service.add_employee(employee1)
+    test_service.add_employee(employee2)
 
-print("\nAfter delete:")
-service.display_employees()
-print("\nTesting delete for non-existing employee:")
-try:
-    service.delete_employee(999)
-except ValueError as error:
-    print("Delete test:", error)
+    assert test_service.get_employee_count() == 2
+
+
+def test_add_and_retrieve_employee(tmp_path):
+    test_service = EmployeeService(tmp_path / "test.db")
+    test_service.add_employee(Employee(101, "Rahul", "IT", "Developer", 50000.0, 2))
+
+    employees = test_service.get_all_employees()
+
+    assert len(employees) == 1
+    assert employees[0].employee_id == 101
+    assert employees[0].name == "Rahul"
+
+
+def test_duplicate_employee_id(tmp_path):
+    test_service = EmployeeService(tmp_path / "test.db")
+    employee = Employee(101, "Rahul", "IT", "Developer", 50000.0, 2)
+    test_service.add_employee(employee)
+
+    with pytest.raises(ValueError, match="Employee with ID 101 already exists."):
+        test_service.add_employee(employee)
+
+
+def test_update_employee(tmp_path):
+    test_service = EmployeeService(tmp_path / "test.db")
+    test_service.add_employee(Employee(101, "Rahul", "IT", "Developer", 50000.0, 2))
+
+    test_service.update_employee(101, "Amit", "HR", "Manager", 60000.0, 5)
+    updated = test_service.search_employee(101)
+
+    assert updated.name == "Amit"
+    assert updated.department == "HR"
+    assert updated.role == "Manager"
+    assert updated.salary == 60000.0
+    assert updated.experience == 5
+
+
+def test_update_nonexisting_employee(tmp_path):
+    test_service = EmployeeService(tmp_path / "test.db")
+
+    with pytest.raises(ValueError, match="Employee with ID 999 not found."):
+        test_service.update_employee(999, "Amit", "HR", "Manager", 60000.0, 5)
+
+
+def test_delete_employee(tmp_path):
+    test_service = EmployeeService(tmp_path / "test.db")
+    test_service.add_employee(Employee(101, "Rahul", "IT", "Developer", 50000.0, 2))
+
+    test_service.delete_employee(101)
+
+    assert test_service.get_all_employees() == []
+
+
+def test_delete_nonexisting_employee(tmp_path):
+    test_service = EmployeeService(tmp_path / "test.db")
+
+    with pytest.raises(ValueError, match="Employee with ID 999 not found."):
+        test_service.delete_employee(999)

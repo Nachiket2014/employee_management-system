@@ -1,73 +1,73 @@
 # Employee Management System
 
-A simple Python-based Employee Management System that demonstrates
-Object-Oriented Programming, service-layer design, validation, testing,
-and Git/GitHub version control.
+A simple Python-based Employee Management System that performs basic CRUD operations using Object-Oriented Programming.
 
 ## Features
 
-- Add employees
-- Prevent duplicate employee IDs
-- Display all employees
-- Update employee information
-- Delete employees
-- Handle errors for non-existing employees
-- Basic test/demo scripts
-- Git version control with GitHub
-
-## Employee Information
-
-Each employee contains:
-
-- Employee ID
-- Name
-- Department
-- Role
-- Salary
-- Experience
+- Add Employee
+- Display Employees
+- Update Employee
+- Delete Employee
+- Handle duplicate employee IDs
+- Handle non-existing employees
+- Validate employee IDs, names, departments, roles, salaries, and experience
+- Persist employee records in SQLite
+- Interactive command-line menu
 
 ## Project Structure
 
+```text
 employee_management-system/
 │
 ├── app/
 │   ├── models/
 │   │   └── employee.py
 │   │
-│   └── services/
-│       └── employee_service.py
+│   ├── services/
+│   │   └── employee_service.py
+│   │
+│   └── main.py
 │
 ├── tests/
 │   ├── test_employee.py
 │   └── test_employee_services.py
 │
-├── data/
-│
 ├── .gitignore
 ├── README.md
 └── requirements.txt
+```
 
 ## Technologies Used
 
 - Python
-- Object-Oriented Programming
-- Type Hints
-- Exception Handling
-- Testing
+- Object-oriented programming (OOP)
+- SQLite
+- pytest
 - Git
-- GitHub
 
-## How It Works
+## Validation and Error Handling
 
-The `Employee` class represents an employee and stores their
-information.
+- Employee IDs must be positive integers.
+- Salaries must be positive numbers.
+- Experience must be a non-negative integer.
+- Names, departments, and roles cannot be empty.
+- Duplicate employee IDs are rejected.
+- Missing employee IDs produce clear `ValueError` messages.
 
-The `EmployeeService` class manages employees and provides operations
-such as:
+## Testing
 
-```text
-add_employee()
-get_all_employees()
-display_employees()
-update_employee()
-delete_employee()
+Run the tests from the project root with:
+
+```bash
+python -m pytest tests -v
+```
+
+The test suite covers model validation, database-backed CRUD operations, employee search, duplicate IDs, missing IDs, updates, deletes, and employee counts.
+
+## How to Run
+
+```bash
+python -m app.main
+```
+
+The application stores records in `data/employee_management.db`.

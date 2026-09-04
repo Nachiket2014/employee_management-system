@@ -1,22 +1,154 @@
+import sqlite3
+
+from app.database import Database
 from app.models.employee import Employee
 
 
 class EmployeeService:
 
-    def __init__(self):
-        self._employees: list[Employee] = []
+    def __init__(self, db_path=None):
+        self.db = Database(db_path)
 
     def add_employee(self, employee: Employee) -> None:
-        for existing_employee in self._employees:
-            if existing_employee.employee_id == employee.employee_id:
-                raise ValueError(
-                    f"Employee with ID {employee.employee_id} already exists."
-                )
+        Employee.validate_data(
+            employee.employee_id,
+            employee.name,
+            employee.department,
+            employee.role,
+            employee.salary,
+            employee.experience,
+        )
 
-        self._employees.append(employee)
+        connection = self.db.get_connection()
+
+        try:
+            cursor = connection.cursor()
+
+            cursor.execute(
+                """
+                INSERT INTO employees (
+                    employee_id,
+                    name,
+                    department,
+                    role,
+                    salary,
+                    experience
+                )
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    employee.employee_id,
+                    employee.name,
+                    employee.department,
+                    employee.role,
+                    employee.salary,
+                    employee.experience,
+                ),
+            )
+
+            connection.commit()
+
+        except sqlite3.IntegrityError:
+            raise ValueError(
+                f"Employee with ID {employee.employee_id} already exists."
+            )
+
+        finally:
+            connection.close()
 
     def get_all_employees(self) -> list[Employee]:
-        return self._employees
+        connection = self.db.get_connection()
+
+        try:
+            cursor = connection.cursor()
+
+            cursor.execute(
+                """
+                SELECT
+                    employee_id,
+                    name,
+                    department,
+                    role,
+                    salary,
+                    experience
+                FROM employees
+                ORDER BY employee_id
+                """
+            )
+
+            rows = cursor.fetchall()
+
+            employees = []
+
+            for row in rows:
+                employee = Employee(
+                    row[0],
+                    row[1],
+                    row[2],
+                    row[3],
+                    row[4],
+                    row[5],
+                )
+
+                employees.append(employee)
+
+            return employees
+
+        finally:
+            connection.close()
+
+    def search_employee(self, employee_id: int) -> Employee:
+        connection = self.db.get_connection()
+
+        try:
+            cursor = connection.cursor()
+
+            cursor.execute(
+                """
+                SELECT
+                    employee_id,
+                    name,
+                    department,
+                    role,
+                    salary,
+                    experience
+                FROM employees
+                WHERE employee_id = ?
+                """,
+                (employee_id,),
+            )
+
+            row = cursor.fetchone()
+
+            if row is None:
+                raise ValueError(
+                    f"Employee with ID {employee_id} not found."
+                )
+
+            return Employee(
+                row[0],
+                row[1],
+                row[2],
+                row[3],
+                row[4],
+                row[5],
+            )
+
+        finally:
+            connection.close()
+
+    def get_employee_count(self) -> int:
+        connection = self.db.get_connection()
+
+        try:
+            cursor = connection.execute(
+            "SELECT COUNT(*) FROM employees"
+        )
+
+            return cursor.fetchone()[0]
+
+        finally:
+            connection.close()      
 
     def display_employees(self) -> None:
         employees = self.get_all_employees()
@@ -43,21 +175,72 @@ class EmployeeService:
         salary: float,
         experience: int,
     ) -> None:
-        for employee in self._employees:
-            if employee.employee_id == employee_id:
-                employee.name = name
-                employee.department = department
-                employee.role = role
-                employee.salary = salary
-                employee.experience = experience
-                return
 
-        raise ValueError(f"Employee with ID {employee_id} not found.")
+        Employee.validate_data(
+            employee_id,
+            name,
+            department,
+            role,
+            salary,
+            experience,
+        )
+
+        connection = self.db.get_connection()
+
+        try:
+            cursor = connection.cursor()
+
+            cursor.execute(
+                """
+                UPDATE employees
+                SET
+                    name = ?,
+                    department = ?,
+                    role = ?,
+                    salary = ?,
+                    experience = ?
+                WHERE employee_id = ?
+                """,
+                (
+                    name,
+                    department,
+                    role,
+                    salary,
+                    experience,
+                    employee_id,
+                ),
+            )
+
+            if cursor.rowcount == 0:
+                raise ValueError(
+                    f"Employee with ID {employee_id} not found."
+                )
+
+            connection.commit()
+
+        finally:
+            connection.close()
 
     def delete_employee(self, employee_id: int) -> None:
-        for employee in self._employees:
-            if employee.employee_id == employee_id:
-                self._employees.remove(employee)
-                return
+        connection = self.db.get_connection()
 
-        raise ValueError(f"Employee with ID {employee_id} not found.")
+        try:
+            cursor = connection.cursor()
+
+            cursor.execute(
+                """
+                DELETE FROM employees
+                WHERE employee_id = ?
+                """,
+                (employee_id,),
+            )
+
+            if cursor.rowcount == 0:
+                raise ValueError(
+                    f"Employee with ID {employee_id} not found."
+                )
+
+            connection.commit()
+
+        finally:
+            connection.close()
