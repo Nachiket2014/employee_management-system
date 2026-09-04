@@ -18,6 +18,13 @@ class EmployeeService:
     def get_all_employees(self) -> list[Employee]:
         return self._employees
 
+    def search_employee(self, employee_id: int) -> Employee:
+        for employee in self._employees:
+            if employee.employee_id == employee_id:
+                return employee
+
+        raise ValueError(f"Employee with ID {employee_id} not found.")
+
     def display_employees(self) -> None:
         employees = self.get_all_employees()
 
