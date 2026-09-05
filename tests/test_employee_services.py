@@ -95,3 +95,19 @@ def test_delete_nonexisting_employee(tmp_path):
 
     with pytest.raises(ValueError, match="Employee with ID 999 not found."):
         test_service.delete_employee(999)
+
+def test_get_analytics(tmp_path):
+    test_service = EmployeeService(tmp_path / "test.db")
+
+    employee1 = Employee(201, "Alice", "IT", "Developer", 50000.0, 2)
+    employee2 = Employee(202, "Bob", "HR", "Manager", 60000.0, 4)
+
+    test_service.add_employee(employee1)
+    test_service.add_employee(employee2)
+
+    analytics = test_service.get_analytics()
+
+    assert analytics["total_employees"] == 2
+    assert analytics["average_salary"] == 55000.0
+    assert analytics["highest_salary"] == 60000.0
+    assert analytics["lowest_salary"] == 50000.0

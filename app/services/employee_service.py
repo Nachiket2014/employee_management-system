@@ -137,6 +137,27 @@ class EmployeeService:
         finally:
             connection.close()
 
+    def get_analytics(self) -> dict:
+        employees = self.get_all_employees()
+
+        if not employees:
+            return {
+                "total_employees": 0,
+                "average_salary": 0,
+                "highest_salary": 0,
+                "lowest_salary": 0,
+            }
+
+        salaries = [employee.salary for employee in employees]
+
+        return {
+            "total_employees": len(employees),
+            "average_salary": sum(salaries) / len(salaries),
+            "highest_salary": max(salaries),
+            "lowest_salary": min(salaries),
+        }
+
+
     def get_employee_count(self) -> int:
         connection = self.db.get_connection()
 

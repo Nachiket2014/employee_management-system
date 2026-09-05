@@ -12,7 +12,8 @@ def main():
         print("3. Update Employee")
         print("4. Delete Employee")
         print("5. Search Employee")
-        print("6. Exit")
+        print("6. Employee Analytics")
+        print("7. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -93,8 +94,17 @@ def main():
 
             except ValueError as error:
                 print(f"Search failed: {error}")
-
+        
         elif choice == "6":
+            analytics = service.get_analytics()
+
+            print("\n===== Employee Analytics =====")
+            print(f"Total Employees: {analytics['total_employees']}")
+            print(f"Average Salary: {analytics['average_salary']:.2f}")
+            print(f"Highest Salary: {analytics['highest_salary']:.2f}")
+            print(f"Lowest Salary: {analytics['lowest_salary']:.2f}")
+
+        elif choice == "7":
             print("Thank you for using Employee Management System.")
             break
 
