@@ -111,3 +111,29 @@ def test_get_analytics(tmp_path):
     assert analytics["average_salary"] == 55000.0
     assert analytics["highest_salary"] == 60000.0
     assert analytics["lowest_salary"] == 50000.0
+
+def test_get_department_analytics(tmp_path):
+    test_service = EmployeeService(tmp_path / "test.db")
+
+    employee1 = Employee(301, "Alice", "IT", "Developer", 50000.0, 2)
+    employee2 = Employee(302, "Bob", "IT", "Manager", 60000.0, 4)
+    employee3 = Employee(303, "Charlie", "HR", "Executive", 45000.0, 3)
+
+    test_service.add_employee(employee1)
+    test_service.add_employee(employee2)
+    test_service.add_employee(employee3)
+
+    department_analytics = test_service.get_department_analytics()
+
+    assert department_analytics == [
+        {
+            "department": "HR",
+            "employee_count": 1,
+            "average_salary": 45000.0,
+        },
+        {
+            "department": "IT",
+            "employee_count": 2,
+            "average_salary": 55000.0,
+        },
+    ]

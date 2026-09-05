@@ -104,6 +104,16 @@ def main():
             print(f"Highest Salary: {analytics['highest_salary']:.2f}")
             print(f"Lowest Salary: {analytics['lowest_salary']:.2f}")
 
+            department_analytics = service.get_department_analytics()
+
+            print("\n===== Department Analytics =====")
+
+            for department in department_analytics:
+                print(f"Department: {department['department']}")
+                print(f"Employees: {department['employee_count']}")
+                print(f"Average Salary: {department['average_salary']:.2f}")
+                print()
+
         elif choice == "7":
             print("Thank you for using Employee Management System.")
             break

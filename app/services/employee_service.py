@@ -157,6 +157,35 @@ class EmployeeService:
             "lowest_salary": min(salaries),
         }
 
+    def get_department_analytics(self):
+        connection = self.db.get_connection()
+
+        try:
+            cursor = connection.execute(
+                """
+                SELECT
+                    department,
+                    COUNT(*) AS employee_count,
+                    AVG(salary) AS average_salary
+                FROM employees
+                GROUP BY department
+                ORDER BY department
+                """
+            )
+
+            rows = cursor.fetchall()
+
+            return [
+                {
+                    "department": row[0],
+                    "employee_count": row[1],
+                    "average_salary": row[2],
+                }
+                for row in rows
+            ]
+
+        finally:
+            connection.close()
 
     def get_employee_count(self) -> int:
         connection = self.db.get_connection()
