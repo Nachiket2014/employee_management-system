@@ -14,6 +14,10 @@ A Python-based Employee Management System that manages employee records using SQ
   - Average salary
   - Highest salary
   - Lowest salary
+- Department Analytics
+  - Employee count per department
+  - Average salary per department
+- Export Employees to CSV
 - SQLite database persistence
 - Automated testing with pytest
 
@@ -29,7 +33,8 @@ A Python-based Employee Management System that manages employee records using SQ
 ## Project Structure
 
 ```text
-employee_management-system/
+employee-management-system/
+
 │
 ├── app/
 │   ├── models/
