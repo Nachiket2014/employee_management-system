@@ -14,6 +14,7 @@ def main():
         print("5. Search Employee")
         print("6. Employee Analytics")
         print("7. Exit")
+        print("8. Export Employees to CSV")
 
         choice = input("Enter your choice: ")
 
@@ -117,6 +118,14 @@ def main():
         elif choice == "7":
             print("Thank you for using Employee Management System.")
             break
+
+        elif choice == "8":
+            try:
+                file_path = service.export_employees_to_csv()
+                print(f"Employees exported successfully to: {file_path}")
+
+            except OSError as error:
+                print(f"Export failed: {error}")
 
         else:
             print("Invalid choice. Please try again.")

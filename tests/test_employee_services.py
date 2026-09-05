@@ -137,3 +137,25 @@ def test_get_department_analytics(tmp_path):
             "average_salary": 55000.0,
         },
     ]
+
+def test_export_employees_to_csv(tmp_path):
+    test_service = EmployeeService(tmp_path / "test.db")
+
+    employee1 = Employee(401, "Alice", "IT", "Developer", 50000.0, 2)
+    employee2 = Employee(402, "Bob", "HR", "Manager", 60000.0, 4)
+
+    test_service.add_employee(employee1)
+    test_service.add_employee(employee2)
+
+    csv_file = tmp_path / "employees.csv"
+
+    result = test_service.export_employees_to_csv(csv_file)
+
+    assert result == str(csv_file)
+    assert csv_file.exists()
+
+    content = csv_file.read_text(encoding="utf-8")
+
+    assert "Employee ID,Name,Department,Role,Salary,Experience" in content
+    assert "401,Alice,IT,Developer,50000.0,2" in content
+    assert "402,Bob,HR,Manager,60000.0,4" in content

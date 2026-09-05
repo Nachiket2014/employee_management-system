@@ -1,4 +1,6 @@
+import csv
 import sqlite3
+from pathlib import Path
 
 from app.database import Database
 from app.models.employee import Employee
@@ -187,6 +189,48 @@ class EmployeeService:
         finally:
             connection.close()
 
+    def export_employees_to_csv(
+        self,
+        file_path="data/exports/employees.csv"
+    ) -> str:
+        employees = self.get_all_employees()
+
+        output_path = Path(file_path)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+
+        with open(
+            output_path,
+            "w",
+            newline="",
+            encoding="utf-8"
+        ) as file:
+            writer = csv.writer(file)
+
+            writer.writerow(
+                [
+                    "Employee ID",
+                    "Name",
+                    "Department",
+                    "Role",
+                    "Salary",
+                    "Experience",
+                ]
+            )
+
+            for employee in employees:
+                writer.writerow(
+                    [
+                        employee.employee_id,
+                        employee.name,
+                        employee.department,
+                        employee.role,
+                        employee.salary,
+                        employee.experience,
+                    ]
+                )
+
+        return str(output_path)
+
     def get_employee_count(self) -> int:
         connection = self.db.get_connection()
 
@@ -198,7 +242,7 @@ class EmployeeService:
             return cursor.fetchone()[0]
 
         finally:
-            connection.close()      
+            connection.close()
 
     def display_employees(self) -> None:
         employees = self.get_all_employees()
