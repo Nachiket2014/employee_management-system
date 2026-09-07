@@ -8,7 +8,11 @@ class Employee:
         salary: float,
         experience: int,
     ) -> None:
-        if isinstance(employee_id, bool) or not isinstance(employee_id, int) or employee_id <= 0:
+        if (
+            isinstance(employee_id, bool)
+            or not isinstance(employee_id, int)
+            or employee_id <= 0
+        ):
             raise ValueError("Employee ID must be a positive integer.")
 
         if not isinstance(name, str) or not name.strip():
@@ -20,10 +24,18 @@ class Employee:
         if not isinstance(role, str) or not role.strip():
             raise ValueError("Employee role cannot be empty.")
 
-        if isinstance(salary, bool) or not isinstance(salary, (int, float)) or salary <= 0:
+        if (
+            isinstance(salary, bool)
+            or not isinstance(salary, (int, float))
+            or salary <= 0
+        ):
             raise ValueError("Salary must be a positive number.")
 
-        if isinstance(experience, bool) or not isinstance(experience, int) or experience < 0:
+        if (
+            isinstance(experience, bool)
+            or not isinstance(experience, int)
+            or experience < 0
+        ):
             raise ValueError("Experience must be a non-negative integer.")
 
     def __init__(
@@ -43,12 +55,42 @@ class Employee:
             salary,
             experience,
         )
+
         self.employee_id = employee_id
         self.name = name
         self.department = department
         self.role = role
         self.salary = salary
+
+        # Experience is stored internally as total months.
         self.experience = experience
+
+    @property
+    def experience_text(self) -> str:
+        years = self.experience // 12
+        months = self.experience % 12
+
+        parts = []
+
+        if years:
+            parts.append(f"{years} year" if years == 1 else f"{years} years")
+
+        if months:
+            parts.append(
+                f"{months} month" if months == 1 else f"{months} months"
+            )
+
+        return " ".join(parts) if parts else "0 months"
+
+    @staticmethod
+    def experience_to_months(years: int, months: int) -> int:
+        if years < 0:
+            raise ValueError("Years cannot be negative.")
+
+        if months < 0 or months > 11:
+            raise ValueError("Months must be between 0 and 11.")
+
+        return (years * 12) + months
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Employee):

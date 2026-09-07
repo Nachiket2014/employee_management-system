@@ -225,7 +225,7 @@ class EmployeeService:
                         employee.department,
                         employee.role,
                         employee.salary,
-                        employee.experience,
+                        employee.experience_text,
                     ]
                 )
 
@@ -236,8 +236,8 @@ class EmployeeService:
 
         try:
             cursor = connection.execute(
-            "SELECT COUNT(*) FROM employees"
-        )
+                "SELECT COUNT(*) FROM employees"
+            )
 
             return cursor.fetchone()[0]
 
@@ -257,7 +257,7 @@ class EmployeeService:
             print(f"Department: {employee.department}")
             print(f"Role: {employee.role}")
             print(f"Salary: {employee.salary}")
-            print(f"Experience: {employee.experience}")
+            print(f"Experience: {employee.experience_text}")
             print()
 
     def update_employee(
