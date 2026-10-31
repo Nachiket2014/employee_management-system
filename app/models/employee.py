@@ -1,3 +1,6 @@
+import math
+
+
 class Employee:
     @staticmethod
     def validate_data(
@@ -27,6 +30,7 @@ class Employee:
         if (
             isinstance(salary, bool)
             or not isinstance(salary, (int, float))
+            or not math.isfinite(salary)
             or salary <= 0
         ):
             raise ValueError("Salary must be a positive number.")
@@ -37,6 +41,10 @@ class Employee:
             or experience < 0
         ):
             raise ValueError("Experience must be a non-negative integer.")
+
+    @staticmethod
+    def normalize_text(value: str) -> str:
+        return " ".join(value.split())
 
     def __init__(
         self,
@@ -57,9 +65,9 @@ class Employee:
         )
 
         self.employee_id = employee_id
-        self.name = name
-        self.department = department
-        self.role = role
+        self.name = self.normalize_text(name)
+        self.department = self.normalize_text(department)
+        self.role = self.normalize_text(role)
         self.salary = salary
 
         # Experience is stored internally as total months.

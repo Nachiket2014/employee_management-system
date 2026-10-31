@@ -31,3 +31,18 @@ def test_invalid_employee_data():
     for name, department, role, salary, experience, message in invalid_values:
         with pytest.raises(ValueError, match=message):
             Employee(101, name, department, role, salary, experience)
+
+def test_employee_text_normalization():
+    employee = Employee(
+        101,
+        "   Nachiket    Avhad   ",
+        "   Data    Analytics   ",
+        "   Data    Analyst   ",
+        50000.0,
+        30
+    )
+
+    assert employee.name == "Nachiket Avhad"
+    assert employee.department == "Data Analytics"
+    assert employee.role == "Data Analyst"
+    

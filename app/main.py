@@ -25,7 +25,10 @@ def main():
                 department = input("Enter department: ")
                 role = input("Enter role: ")
                 salary = float(input("Enter salary: "))
-                experience = int(input("Enter experience: "))
+                years = int(input("Enter experience in years:"))
+                months = int(input("Enter additional months (0-11):"))
+                
+                experience = Employee.experience_to_months(years,months)
 
                 employee = Employee(
                     employee_id,
@@ -52,7 +55,10 @@ def main():
                 department = input("Enter new department: ")
                 role = input("Enter new role: ")
                 salary = float(input("Enter new salary: "))
-                experience = int(input("Enter new experience: "))
+                years = int(input("Enter experience in years:"))
+                months = int(input("Enter additional months (0-11):"))
+
+                experience = Employee.experience_to_months(years,months)
 
                 service.update_employee(
                     employee_id,
@@ -91,7 +97,7 @@ def main():
                 print(f"Department: {employee.department}")
                 print(f"Role: {employee.role}")
                 print(f"Salary: {employee.salary}")
-                print(f"Experience: {employee.experience}")
+                print(f"Experience: {employee.experience_text}")
 
             except ValueError as error:
                 print(f"Search failed: {error}")

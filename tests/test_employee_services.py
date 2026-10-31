@@ -1,3 +1,5 @@
+import csv
+
 from app.models.employee import Employee
 from app.services.employee_service import EmployeeService
 import pytest
@@ -141,8 +143,8 @@ def test_get_department_analytics(tmp_path):
 def test_export_employees_to_csv(tmp_path):
     test_service = EmployeeService(tmp_path / "test.db")
 
-    employee1 = Employee(401, "Alice", "IT", "Developer", 50000.0, 2)
-    employee2 = Employee(402, "Bob", "HR", "Manager", 60000.0, 4)
+    employee1 = Employee(401, "Alice", "IT", "Developer", 50000.0, 24)
+    employee2 = Employee(402, "Bob", "HR", "Manager", 60000.0, 48)
 
     test_service.add_employee(employee1)
     test_service.add_employee(employee2)
@@ -154,8 +156,50 @@ def test_export_employees_to_csv(tmp_path):
     assert result == str(csv_file)
     assert csv_file.exists()
 
-    content = csv_file.read_text(encoding="utf-8")
+    with open(csv_file, "r", newline="", encoding="utf-8") as file:
+        reader = csv.reader(file)
+        rows = list(reader)
 
-    assert "Employee ID,Name,Department,Role,Salary,Experience" in content
-    assert "401,Alice,IT,Developer,50000.0,2" in content
-    assert "402,Bob,HR,Manager,60000.0,4" in content
+    assert rows[0] == [
+        "Employee ID",
+        "Name",
+        "Department",
+        "Role",
+        "Salary",
+        "Experience (Months)",
+        "Experience (Readable)",
+    ]
+
+    assert rows[1] == [
+        "401", "Alice", "IT", "Developer",
+        "50000.0", "24", "2 years"
+    ]
+
+    assert rows[2] == [
+        "402", "Bob", "HR", "Manager",
+        "60000.0", "48", "4 years"
+    ]
+    
+def test_update_employee_normalizes_text(tmp_path):
+    test_service = EmployeeService(tmp_path / "test.db")
+
+    employee = Employee(
+        101, "Nachiket", "IT", "Developer", 50000, 24
+    )
+
+    test_service.add_employee(employee)
+
+    test_service.update_employee(
+        101,
+        "   Nachiket    Avhad   ",
+        "   Data    Analytics   ",
+        "   Data    Analyst   ",
+        60000,
+        30,
+    )
+
+    updated_employee = test_service.search_employee(101)
+
+    assert updated_employee.name == "Nachiket Avhad"
+    assert updated_employee.department == "Data Analytics"
+    assert updated_employee.role == "Data Analyst"

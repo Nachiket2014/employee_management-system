@@ -213,7 +213,8 @@ class EmployeeService:
                     "Department",
                     "Role",
                     "Salary",
-                    "Experience",
+                    "Experience (Months)",
+                    "Experience (Readable)",
                 ]
             )
 
@@ -225,6 +226,7 @@ class EmployeeService:
                         employee.department,
                         employee.role,
                         employee.salary,
+                        employee.experience,
                         employee.experience_text,
                     ]
                 )
@@ -278,6 +280,10 @@ class EmployeeService:
             salary,
             experience,
         )
+
+        name = Employee.normalize_text(name)
+        department = Employee.normalize_text(department)
+        role = Employee.normalize_text(role)
 
         connection = self.db.get_connection()
 
