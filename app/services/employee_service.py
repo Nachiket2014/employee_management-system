@@ -100,6 +100,7 @@ class EmployeeService:
             connection.close()
 
     def search_employee(self, employee_id: int) -> Employee:
+        Employee.validate_employee_id(employee_id)
         connection = self.db.get_connection()
 
         try:
@@ -140,24 +141,31 @@ class EmployeeService:
             connection.close()
 
     def get_analytics(self) -> dict:
-        employees = self.get_all_employees()
+        connection = self.db.get_connection()
 
-        if not employees:
+        try:
+            cursor = connection.execute(
+                """
+                SELECT
+                    COUNT(*) AS total_employees,
+                    AVG(salary) AS average_salary,
+                    MAX(salary) AS highest_salary,
+                    MIN(salary) AS lowest_salary
+                FROM employees
+                """
+            )
+
+            row = cursor.fetchone()
+
             return {
-                "total_employees": 0,
-                "average_salary": 0,
-                "highest_salary": 0,
-                "lowest_salary": 0,
+                "total_employees": row[0],
+                "average_salary": row[1] or 0,
+                "highest_salary": row[2] or 0,
+                "lowest_salary": row[3] or 0,
             }
 
-        salaries = [employee.salary for employee in employees]
-
-        return {
-            "total_employees": len(employees),
-            "average_salary": sum(salaries) / len(salaries),
-            "highest_salary": max(salaries),
-            "lowest_salary": min(salaries),
-        }
+        finally:
+            connection.close()
 
     def get_department_analytics(self):
         connection = self.db.get_connection()
@@ -322,6 +330,7 @@ class EmployeeService:
             connection.close()
 
     def delete_employee(self, employee_id: int) -> None:
+        Employee.validate_employee_id(employee_id)
         connection = self.db.get_connection()
 
         try:

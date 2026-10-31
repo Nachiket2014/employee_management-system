@@ -3,6 +3,15 @@ import math
 
 class Employee:
     @staticmethod
+    def validate_employee_id(employee_id: int) -> None:
+        if (
+            isinstance(employee_id, bool)
+            or not isinstance(employee_id, int)
+            or employee_id <= 0
+        ):
+            raise ValueError("Employee ID must be a positive integer.")
+
+    @staticmethod
     def validate_data(
         employee_id: int,
         name: str,
@@ -11,12 +20,7 @@ class Employee:
         salary: float,
         experience: int,
     ) -> None:
-        if (
-            isinstance(employee_id, bool)
-            or not isinstance(employee_id, int)
-            or employee_id <= 0
-        ):
-            raise ValueError("Employee ID must be a positive integer.")
+        Employee.validate_employee_id(employee_id)
 
         if not isinstance(name, str) or not name.strip():
             raise ValueError("Employee name cannot be empty.")
@@ -41,7 +45,7 @@ class Employee:
             or experience < 0
         ):
             raise ValueError("Experience must be a non-negative integer.")
-
+    
     @staticmethod
     def normalize_text(value: str) -> str:
         return " ".join(value.split())

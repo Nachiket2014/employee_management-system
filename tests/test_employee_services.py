@@ -114,6 +114,16 @@ def test_get_analytics(tmp_path):
     assert analytics["highest_salary"] == 60000.0
     assert analytics["lowest_salary"] == 50000.0
 
+def test_get_analytics_empty_database(tmp_path):
+    test_service = EmployeeService(tmp_path / "test.db")
+
+    analytics = test_service.get_analytics()
+
+    assert analytics["total_employees"] == 0
+    assert analytics["average_salary"] == 0
+    assert analytics["highest_salary"] == 0
+    assert analytics["lowest_salary"] == 0
+
 def test_get_department_analytics(tmp_path):
     test_service = EmployeeService(tmp_path / "test.db")
 
@@ -203,3 +213,17 @@ def test_update_employee_normalizes_text(tmp_path):
     assert updated_employee.name == "Nachiket Avhad"
     assert updated_employee.department == "Data Analytics"
     assert updated_employee.role == "Data Analyst"
+
+@pytest.mark.parametrize("invalid_id", [0, -5, "abc", True])
+def test_search_employee_invalid_id(tmp_path, invalid_id):
+    test_service = EmployeeService(tmp_path / "test.db")
+
+    with pytest.raises(ValueError, match="Employee ID must be a positive integer."):
+        test_service.search_employee(invalid_id)
+
+@pytest.mark.parametrize("invalid_id", [0, -5, "abc", True])
+def test_delete_employee_invalid_id(tmp_path, invalid_id):
+    test_service = EmployeeService(tmp_path / "test.db")
+
+    with pytest.raises(ValueError, match="Employee ID must be a positive integer."):
+        test_service.delete_employee(invalid_id)
