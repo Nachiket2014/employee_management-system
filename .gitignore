@@ -8,3 +8,5 @@ data/
 *.db
 *.sqlite
 *.sqlite3
+.pytest_cache/
+data/exports/

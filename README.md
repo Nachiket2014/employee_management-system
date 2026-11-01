@@ -1,29 +1,44 @@
 # Employee Management System
 
-A Python-based Employee Management System that manages employee records using SQLite database persistence. It provides both a Command-Line Interface (CLI) and a Streamlit web interface for managing employee information and viewing workforce analytics.
+A Python-based Employee Management System built using **Python, SQLite and Streamlit**. The application allows users to manage employee records, perform workforce analytics and export employee data to CSV.
+
+It provides two interfaces: a Command-Line Interface (CLI) and a Streamlit web application.
 
 ## Features
 
-- Add Employee
-- Display Employees
-- Update Employee
-- Delete Employee
-- Search Employee
-- Employee Analytics
-  - Total employees
-  - Average salary
-  - Highest salary
-  - Lowest salary
-- Department Analytics
-  - Employee count per department
-  - Average salary per department
-- Export Employees to CSV
-  - Employee details
-  - Experience in months
-  - Experience in readable format
+### Employee Management
+- Add new employees
+- Display all employees
+- Search employees by ID
+- Update employee information
+- Delete employee records
+- Validate employee inputs
+- Normalize employee text fields
+
+### Employee Analytics
+- Total number of employees
+- Average salary
+- Highest salary
+- Lowest salary
+
+### Department Analytics
+- Employee count per department
+- Average salary per department
+- Department-wise analytics and charts
+
+### Data Management
 - SQLite database persistence
-- Input validation and text normalization
-- Automated testing with pytest
+- Employee experience stored in months
+- Experience displayed in years and months
+- Export employee records to CSV
+- CSV export includes both numerical and readable experience formats
+
+### Testing
+- Automated testing using pytest
+- Employee validation tests
+- Database and service tests
+- CSV export tests
+- Error-handling and reliability tests
 
 ## Technologies Used
 
@@ -38,29 +53,31 @@ A Python-based Employee Management System that manages employee records using SQ
 ## Project Structure
 
 ```text
-employee-management-system/
-│
-├── app/
-│   ├── models/
-│   │   └── employee.py
-│   ├── services/
-│   │   └── employee_service.py
-│   ├── database.py
-│   ├── main.py
-│   └── web_app.py
-│
-├── data/
-│   ├── employee_management.db
-│   └── exports/
-│       └── employees.csv
-│
-├── tests/
-│   ├── test_employee.py
-│   └── test_employee_services.py
-│
-├── .gitignore
-├── README.md
-└── requirements.txt
+employee_management-system/
+|
+|-- app/
+|   |-- models/
+|   |   |-- employee.py
+|   |
+|   |-- services/
+|   |   |-- employee_service.py
+|   |
+|   |-- database.py
+|   |-- main.py
+|   |-- web_app.py
+|
+|-- tests/
+|   |-- test_employee.py
+|   |-- test_employee_services.py
+|
+|-- data/                 # Generated at runtime
+|   |-- employee_management.db
+|   |-- exports/
+|       |-- employees.csv
+|
+|-- .gitignore
+|-- README.md
+|-- requirements.txt
 ```
 
 ## Installation
@@ -71,13 +88,25 @@ employee-management-system/
 git clone https://github.com/Nachiket2014/employee_management-system.git
 ```
 
-### 2. Navigate to the Project Folder
+### 2. Navigate to the Project Directory
 
 ```bash
-cd employee-management-system
+cd employee_management-system
 ```
 
-### 3. Install Dependencies
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -85,27 +114,33 @@ pip install -r requirements.txt
 
 ## Running the Application
 
-The project provides two ways to use the Employee Management System.
+The application provides two interfaces.
 
 ### 1. Command-Line Interface (CLI)
 
-Run the following command:
+Run:
 
 ```bash
 python -m app.main
 ```
 
-The CLI allows users to add, display, update, delete, and search employee records, view analytics, and export employee data to CSV.
+The CLI allows users to add, display, search, update and delete employee records, view analytics and export employee data.
 
-### 2. Web Interface (Streamlit)
+### 2. Streamlit Web Application
 
-Run the following command:
+Run:
 
 ```bash
 streamlit run app/web_app.py
 ```
 
-The Streamlit interface provides a dashboard, employee management features, department analytics with charts, and CSV download functionality.
+The Streamlit application provides:
+
+- Employee management pages
+- Employee dashboard
+- Department analytics
+- Data visualization and charts
+- CSV export and download
 
 ## Running Tests
 
@@ -117,11 +152,11 @@ Run the following command from the project root directory:
 python -m pytest -v
 ```
 
-The test suite covers employee validation, employee services, database operations, text normalization, and CSV export.
+The test suite covers employee validation, database operations, employee services, analytics, CSV export and error handling.
 
 ## Database
 
-The project uses SQLite to store employee records persistently.
+The application uses SQLite to store employee records persistently.
 
 Employee information includes:
 
@@ -132,13 +167,15 @@ Employee information includes:
 - Salary
 - Experience
 
-Experience is stored internally in months and can also be displayed in a readable years-and-months format.
+Employee experience is stored internally in months and displayed in a readable years-and-months format.
+
+The database is generated locally when the application initializes. Database files are excluded from Git tracking.
 
 ## CSV Export
 
-The system allows employee records to be exported into a CSV file.
+Employee records can be exported to CSV format through both the CLI and Streamlit interface.
 
-The exported file includes:
+The exported CSV includes:
 
 - Employee ID
 - Name
@@ -148,15 +185,17 @@ The exported file includes:
 - Experience (Months)
 - Experience (Readable)
 
-The CSV file can be used for further analysis with spreadsheet and data analysis tools.
+The exported data can be opened in spreadsheet applications or used for further data analysis.
 
 ## Future Improvements
 
-- NumPy and Pandas integration for employee data analysis
-- Advanced data analysis and visualization
+- NumPy integration
+- Pandas integration
+- Advanced employee data analysis
+- Improved data visualization
 - Excel export
-- Additional reporting and analytics features
+- Additional analytical features
 
 ## Author
 
-Developed as a Python project to practise object-oriented programming, SQL database operations, data management, and software testing.
+Developed as a Computer Engineering project to practise Python programming, object-oriented programming, SQL database management, data analytics and software testing.
