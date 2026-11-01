@@ -48,11 +48,11 @@ class Database:
                 """
                 CREATE TABLE IF NOT EXISTS employees (
                     employee_id INTEGER PRIMARY KEY,
-                    name TEXT NOT NULL,
-                    department TEXT NOT NULL,
-                    role TEXT NOT NULL,
-                    salary REAL NOT NULL,
-                    experience INTEGER NOT NULL
+                    name TEXT NOT NULL CHECK (TRIM(name) != ''),
+                    department TEXT NOT NULL CHECK (TRIM(department) != ''),
+                    role TEXT NOT NULL CHECK (TRIM(role) != ''),
+                    salary REAL NOT NULL CHECK (salary > 0),
+                    experience INTEGER NOT NULL CHECK (experience >= 0)
                 )
                 """
             )

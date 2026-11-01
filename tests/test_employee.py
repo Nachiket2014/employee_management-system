@@ -45,4 +45,17 @@ def test_employee_text_normalization():
     assert employee.name == "Nachiket Avhad"
     assert employee.department == "Data Analytics"
     assert employee.role == "Data Analyst"
-    
+
+@pytest.mark.parametrize(
+    "years, months",
+    [
+        (-1, 0),
+        (2, 12),
+        (2.5, 3),
+        (True, 2),
+        (2, False),
+    ],
+)
+def test_experience_to_months_invalid_values(years, months):
+    with pytest.raises(ValueError):
+        Employee.experience_to_months(years, months)    

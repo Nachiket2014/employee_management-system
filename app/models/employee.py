@@ -96,11 +96,20 @@ class Employee:
 
     @staticmethod
     def experience_to_months(years: int, months: int) -> int:
-        if years < 0:
-            raise ValueError("Years cannot be negative.")
+        if (
+            isinstance(years, bool)
+            or not isinstance(years, int)
+            or years < 0
+        ):
+            raise ValueError("Years must be a non-negative integer.")
 
-        if months < 0 or months > 11:
-            raise ValueError("Months must be between 0 and 11.")
+        if (
+            isinstance(months, bool)
+            or not isinstance(months, int)
+            or months < 0
+            or months > 11
+        ):
+            raise ValueError("Months must be an integer between 0 and 11.")
 
         return (years * 12) + months
 

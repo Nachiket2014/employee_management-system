@@ -50,10 +50,13 @@ class EmployeeService:
 
             connection.commit()
 
-        except sqlite3.IntegrityError:
-            raise ValueError(
-                f"Employee with ID {employee.employee_id} already exists."
-            )
+        except sqlite3.IntegrityError as error:
+            if "UNIQUE constraint failed" in str(error):
+                raise ValueError(
+                    f"Employee with ID {employee.employee_id} already exists."
+                ) from error
+
+            raise
 
         finally:
             connection.close()

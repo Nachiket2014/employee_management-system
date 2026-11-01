@@ -227,3 +227,35 @@ def test_delete_employee_invalid_id(tmp_path, invalid_id):
 
     with pytest.raises(ValueError, match="Employee ID must be a positive integer."):
         test_service.delete_employee(invalid_id)
+
+def test_failed_update_keeps_employee_unchanged(tmp_path):
+    test_service = EmployeeService(tmp_path / "test.db")
+
+    employee = Employee(
+        101, "Rahul", "IT", "Developer", 50000, 2
+    )
+    test_service.add_employee(employee)
+
+    with pytest.raises(ValueError):
+        test_service.update_employee(
+            999, "Amit", "HR", "Manager", 60000, 5
+        )
+
+    unchanged_employee = test_service.search_employee(101)
+
+    assert unchanged_employee == employee
+
+def test_failed_delete_keeps_other_employees(tmp_path):
+    test_service = EmployeeService(tmp_path / "test.db")
+
+    employee = Employee(
+        101, "Rahul", "IT", "Developer", 50000, 2
+    )
+    test_service.add_employee(employee)
+
+    with pytest.raises(ValueError):
+        test_service.delete_employee(999)
+
+    remaining_employee = test_service.search_employee(101)
+
+    assert remaining_employee == employee
