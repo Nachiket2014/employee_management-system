@@ -236,3 +236,4 @@ Employee analytics are also exported to an Excel workbook for further analysis a
 ## Author
 
 Developed as a Computer Engineering project to practise Python programming, object-oriented programming, SQL database management, data analytics, data visualization, and software testing.
+<img width="1330" height="746" alt="powerbi-page1-overview png" src="https://github.com/user-attachments/assets/88392f1e-4bdf-47e3-ac8d-17ee5ccf524c" />
