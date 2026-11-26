@@ -1,12 +1,12 @@
 # Employee Management System
 
-A Python-based Employee Management System built using **Python, SQLite and Streamlit**. The application allows users to manage employee records, perform workforce analytics and export employee data to CSV.
+A Python-based Employee Management System built using **Python, SQLite, and Streamlit**. The application allows users to manage employee records, perform workforce analytics, and export employee data for further analysis.
 
-It provides two interfaces: a Command-Line Interface (CLI) and a Streamlit web application.
+It provides two interfaces: a Command-Line Interface (CLI) and a Streamlit web application, along with an interactive Power BI dashboard for employee and department analytics.
 
 ## Features
 
-### Employee Management
+### 1. Employee Management
 - Add new employees
 - Display all employees
 - Search employees by ID
@@ -15,25 +15,49 @@ It provides two interfaces: a Command-Line Interface (CLI) and a Streamlit web a
 - Validate employee inputs
 - Normalize employee text fields
 
-### Employee Analytics
+### 2. Employee Analytics
 - Total number of employees
 - Average salary
 - Highest salary
 - Lowest salary
+- Workforce analytics
 
-### Department Analytics
+### 3. Department Analytics
 - Employee count per department
 - Average salary per department
 - Department-wise analytics and charts
 
-### Data Management
+### 4. Data Management
 - SQLite database persistence
 - Employee experience stored in months
 - Experience displayed in years and months
 - Export employee records to CSV
-- CSV export includes both numerical and readable experience formats
+- Export employee analytics to Excel
+- CSV export includes numerical and readable experience formats
 
-### Testing
+### 5. Power BI Dashboard
+
+An interactive, two-page dashboard built using Microsoft Power BI.
+
+**Page 1 – Employee Overview & Department Performance**
+- Total employees
+- Average salary
+- Total departments
+- Average experience
+- Department and salary analysis
+- Interactive slicers
+
+**Page 2 – Detailed Employee Analytics & Workforce Insights**
+- Salary vs Experience analysis
+- Salary category distribution
+- Experience category distribution
+- Department-wise experience analysis
+- Department-wise salary analysis
+- Employee details table
+
+Both pages use synchronized slicers for interactive filtering.
+
+### 6. Testing
 - Automated testing using pytest
 - Employee validation tests
 - Database and service tests
@@ -46,9 +70,22 @@ It provides two interfaces: a Command-Line Interface (CLI) and a Streamlit web a
 - SQLite
 - SQL
 - Streamlit
+- Pandas
+- Microsoft Power BI
+- Microsoft Excel
 - pytest
 - Git
 - GitHub
+
+## Power BI Dashboard Screenshots
+
+### Page 1 – Employee Overview & Department Performance
+
+![Employee Overview Dashboard](docs/powerbi-page1-overview.png)
+
+### Page 2 – Detailed Employee Analytics & Workforce Insights
+
+![Detailed Employee Analytics Dashboard](docs/powerbi-page2-analytics.png)
 
 ## Project Structure
 
@@ -70,10 +107,15 @@ employee_management-system/
 |   |-- test_employee.py
 |   |-- test_employee_services.py
 |
-|-- data/                 # Generated at runtime
+|-- data/
 |   |-- employee_management.db
 |   |-- exports/
 |       |-- employees.csv
+|       |-- employee_analytics.xlsx
+|
+|-- docs/
+|   |-- powerbi-page1-overview.png
+|   |-- powerbi-page2-analytics.png
 |
 |-- .gitignore
 |-- README.md
@@ -100,7 +142,7 @@ cd employee_management-system
 python -m venv .venv
 ```
 
-Activate it on Windows:
+Activate the virtual environment on Windows:
 
 ```powershell
 .venv\Scripts\Activate.ps1
@@ -124,7 +166,7 @@ Run:
 python -m app.main
 ```
 
-The CLI allows users to add, display, search, update and delete employee records, view analytics and export employee data.
+The CLI allows users to add, display, search, update, and delete employee records, view analytics, and export employee data.
 
 ### 2. Streamlit Web Application
 
@@ -136,7 +178,7 @@ streamlit run app/web_app.py
 
 The Streamlit application provides:
 
-- Employee management pages
+- Employee management
 - Employee dashboard
 - Department analytics
 - Data visualization and charts
@@ -152,7 +194,7 @@ Run the following command from the project root directory:
 python -m pytest -v
 ```
 
-The test suite covers employee validation, database operations, employee services, analytics, CSV export and error handling.
+The test suite covers employee validation, database operations, employee services, analytics, CSV export, and error handling.
 
 ## Database
 
@@ -171,9 +213,11 @@ Employee experience is stored internally in months and displayed in a readable y
 
 The database is generated locally when the application initializes. Database files are excluded from Git tracking.
 
-## CSV Export
+## Data Export
 
-Employee records can be exported to CSV format through both the CLI and Streamlit interface.
+Employee records can be exported through the application.
+
+### CSV Export
 
 The exported CSV includes:
 
@@ -185,17 +229,10 @@ The exported CSV includes:
 - Experience (Months)
 - Experience (Readable)
 
-The exported data can be opened in spreadsheet applications or used for further data analysis.
+### Excel Export
 
-## Future Improvements
-
-- NumPy integration
-- Pandas integration
-- Advanced employee data analysis
-- Improved data visualization
-- Excel export
-- Additional analytical features
+Employee analytics are also exported to an Excel workbook for further analysis and reporting.
 
 ## Author
 
-Developed as a Computer Engineering project to practise Python programming, object-oriented programming, SQL database management, data analytics and software testing.
+Developed as a Computer Engineering project to practise Python programming, object-oriented programming, SQL database management, data analytics, data visualization, and software testing.

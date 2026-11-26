@@ -9,7 +9,11 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from app.models.employee import Employee
 from app.services.employee_service import EmployeeService
-
+from app.Visualizations.department_charts import plot_employee_count_by_department
+from app.Visualizations.analytics_charts import (
+    plot_salary_distribution,
+    plot_experience_distribution,
+)
 
 # ============================================================
 # PAGE CONFIGURATION
@@ -681,47 +685,14 @@ elif page == "📊 Analytics":
         st.table(department_rows(departments))
 
         chart_rows = chart_data(departments)
+        salary_data = service.get_salary_distribution()
+        experience_data = service.get_experience_distribution()
 
         st.markdown("### 👥 Employees by Department")
         st.caption("Employee distribution across departments.")
 
-        employee_chart = {
-            "width": "container",
-            "height": 175,
-            "mark": {
-                "type": "bar",
-                "cornerRadiusEnd": 8,
-                "tooltip": True,
-            },
-            "encoding": {
-                "y": {
-                    "field": "Department",
-                    "type": "nominal",
-                    "sort": "-x",
-                    "axis": {
-                        "title": None,
-                        "labelAngle": 0,
-                        "labelLimit": 220,
-                    },
-                },
-                "x": {
-                    "field": "Employees",
-                    "type": "quantitative",
-                    "axis": {
-                        "title": "Employee Count",
-                        "format": "d",
-                        "tickMinStep": 1,
-                    },
-                },
-            },
-        }
-
-        st.vega_lite_chart(
-            chart_rows,
-            employee_chart,
-            width="stretch",
-            height=175,
-        )
+        employee_fig = plot_employee_count_by_department(departments)
+        st.pyplot(employee_fig, use_container_width="stretch")
 
         st.markdown("### 💰 Average Salary by Department")
         st.caption("Average salary comparison across departments.")
@@ -762,6 +733,19 @@ elif page == "📊 Analytics":
             width="stretch",
             height=175,
         )
+        st.markdown("### 💰 Salary Distribution")
+
+        salary_fig = plot_salary_distribution(salary_data)
+
+        if salary_fig is not None:
+            st.plotly_chart(salary_fig, use_container_width=True)
+
+        st.markdown("### 📈 Experience Distribution")
+
+        experience_fig = plot_experience_distribution(experience_data)
+
+        if experience_fig is not None:
+            st.plotly_chart(experience_fig, use_container_width=True)
 
     else:
         st.info("No department data available.")
@@ -771,26 +755,47 @@ elif page == "📊 Analytics":
 # EXPORT CSV
 # ============================================================
 
+
 elif page == "📥 Export CSV":
 
     st.title("📥 Export Employees")
-    st.caption("Export employee records to a CSV file for further analysis.")
+    st.caption("Export employee records and analytics to CSV or Excel.")
     render_pending_notification()
 
     try:
+        # CSV Export
         csv_path = service.export_employees_to_csv()
 
         with open(csv_path, "rb") as file:
             csv_data = file.read()
 
-        show_notification("Employee CSV is ready successfully!")
+        # Excel Export
+        excel_path = service.export_employees_to_excel()
 
-        st.download_button(
-            label="📥 Download Employees CSV",
-            data=csv_data,
-            file_name="employees.csv",
-            mime="text/csv",
-        )
+        with open(excel_path, "rb") as file:
+            excel_data = file.read()
+
+        show_notification("Employee reports are ready successfully!")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.download_button(
+                label="📥 Download Employees CSV",
+                data=csv_data,
+                file_name="employees.csv",
+                mime="text/csv",
+                use_container_width=True,
+            )
+
+        with col2:
+            st.download_button(
+                label="📊 Download Excel Report",
+                data=excel_data,
+                file_name="employee_analytics.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                use_container_width=True,
+            )
 
     except OSError as error:
         show_notification(f"Export failed: {error}", "error")
