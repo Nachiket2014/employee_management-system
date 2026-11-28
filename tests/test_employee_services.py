@@ -166,7 +166,7 @@ def test_export_employees_to_csv(tmp_path):
     assert result == str(csv_file)
     assert csv_file.exists()
 
-    with open(csv_file, "r", newline="", encoding="utf-8") as file:
+    with open(csv_file, "r", newline="", encoding="utf-8-sig") as file:
         reader = csv.reader(file)
         rows = list(reader)
 
@@ -181,13 +181,13 @@ def test_export_employees_to_csv(tmp_path):
     ]
 
     assert rows[1] == [
-        "401", "Alice", "IT", "Developer",
-        "50000.0", "24", "2 years"
+    '="401"', "Alice", "IT", "Developer",
+    "50000.0", "24", "2 years"
     ]
 
     assert rows[2] == [
-        "402", "Bob", "HR", "Manager",
-        "60000.0", "48", "4 years"
+    '="402"', "Bob", "HR", "Manager",
+    "60000.0", "48", "4 years"
     ]
     
 def test_update_employee_normalizes_text(tmp_path):

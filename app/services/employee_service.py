@@ -457,6 +457,8 @@ class EmployeeService:
 
         return result
 
+    
+    
     def export_employees_to_csv(
         self,
         file_path="data/exports/employees.csv"
@@ -470,37 +472,34 @@ class EmployeeService:
             output_path,
             "w",
             newline="",
-            encoding="utf-8"
+            encoding="utf-8-sig"
         ) as file:
             writer = csv.writer(file)
 
-            writer.writerow(
-                [
-                    "Employee ID",
-                    "Name",
-                    "Department",
-                    "Role",
-                    "Salary",
-                    "Experience (Months)",
-                    "Experience (Readable)",
-                ]
-            )
+            writer.writerow([
+                "Employee ID",
+                "Name",
+                "Department",
+                "Role",
+                "Salary",
+                "Experience (Months)",
+                "Experience (Readable)",
+            ])
 
             for employee in employees:
-                writer.writerow(
-                    [
-                        employee.employee_id,
-                        employee.name,
-                        employee.department,
-                        employee.role,
-                        employee.salary,
-                        employee.experience,
-                        employee.experience_text,
-                    ]
-                )
+                writer.writerow([
+                    f'="{employee.employee_id}"',
+                    employee.name,
+                    employee.department,
+                    employee.role,
+                    employee.salary,
+                    employee.experience,
+                    employee.experience_text,
+                ])
 
         return str(output_path)
 
+    
     
     def export_employees_to_excel(
         self,
